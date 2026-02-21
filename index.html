@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Status Report Maker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <section class="card">
+      <h1>Status Report Maker</h1>
+      <p class="mini">
+        Edit the sections on the left. The output updates on the right. Use <b>Copy</b> to grab the formatted block.
+      </p>
+
+      <h2>Header</h2>
+      <label for="sysNameInput">Name / System name</label>
+      <input id="sysNameInput" />
+
+      <label for="sysTitleInput">Title</label>
+      <input id="sysTitleInput" />
+
+      <label for="introLineInput">Intro line</label>
+      <input id="introLineInput" />
+
+      <h2>Items</h2>
+      <div class="btns">
+        <button id="addReportButton" type="button">+ Add Diagnostic Report</button>
+        <button id="addSectionButton" type="button" class="secondary">+ Add Section</button>
+      </div>
+
+      <div id="itemsRoot" class="list" aria-label="Items editor"></div>
+
+      <h2>Footer</h2>
+      <div class="row">
+        <div>
+          <label for="footerLeftInput">Footer left</label>
+          <input id="footerLeftInput" />
+        </div>
+        <div>
+          <label for="footerDateInput">Date</label>
+          <input id="footerDateInput" />
+        </div>
+      </div>
+
+      <h2>Actions</h2>
+      <div class="btns">
+        <button id="copyButton" type="button">Copy to Clipboard</button>
+        <button id="downloadButton" type="button" class="secondary">Download .txt</button>
+        <button id="resetButton" type="button" class="danger">Reset to Example</button>
+      </div>
+      <div id="copyStatus" class="status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <h1>Output</h1>
+      <pre id="outputPre" aria-label="Generated output"></pre>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
